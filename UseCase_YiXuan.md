@@ -1,291 +1,467 @@
 Student: Goh Yi Xuan
 UC-05: Learning Content / Scam Awareness Management
-UC-05: Learning Content / Scam Awareness Management
+Figma Make Prototype Build Specification — SafeSteps
 Project partner: MINDS
-Status: Updated working draft — aligned with the latest Figma Make prototype screenshots; interactions remain subject to final click-through testing
-1. Use Case Description
-Enable Persons with Intellectual Disabilities (PWIDs) to learn how to recognise and avoid online scams through short, visual and interactive learning materials.
+Use case: UC-05 — Learning Content / Scam Awareness Management
+Document purpose: Use this Markdown as the direct build prompt for the UC-05 Figma Make prototype.
+Prototype status: Design and interaction specification. All data may be simulated; do not claim real authentication, notifications, AI scam detection or database integration.
+PART A — IMPORTANT BUILD INSTRUCTIONS
+Build a polished, clickable, mobile-first application prototype called SafeSteps. This document is the source of truth for the screens, visual design and interactions.
 
-The Anti-Scam Guidebook provides simple cartoon lessons, scam examples and interactive activities to help PWIDs understand common online threats. It connects with the other website features so users can learn more about suspicious messages, follow their accessibility preferences and request help from trusted supporters when needed.
-2. Goal
-- Help PWIDs recognise common online scams.
-- Teach simple preventive actions through visual learning.
-- Allow users to practise identifying scams through interactive activities.
-- Provide an accessible learning experience based on each user's support level and preferences.
-- Connect learning materials with the Safety Check and Help Request features.
-- Allow authorised caregivers to manage which topics are visible to their linked PWID.
-- Allow MINDS Admins to manage the master scam lessons and activities.
-3. Actors
+Do not create only a written explanation, wireframe description or static landing page. Build the actual screens and connect the buttons so the main journeys can be clicked through.
+A1. Non-negotiable character requirement: Bob is a puppy
+Bob must be a cute, friendly puppy/dog mascot. Bob is NOT a human, adult, teacher, boy or man.
+- Use the same puppy character consistently throughout the learner experience.
+- Bob should look warm, gentle, cheerful and non-threatening.
+- Give Bob a simple, recognisable appearance, such as a small golden/cream puppy with floppy ears, a friendly face and a teal collar.
+- Bob may appear waving, pointing to a safety tip, celebrating a correct answer or comforting the learner after an incorrect answer.
+- Keep Bob's appearance consistent from screen to screen. Do not replace Bob with a human character.
+- If a suitable illustration cannot be generated, use a consistent simple puppy illustration or puppy icon as a temporary visual. Do not use a human mascot.
+A2. Main audience and experience
+The primary user is a Person with Intellectual Disabilities (PWID), including autistic learners. The experience must be:
+- Simple, calm, friendly and predictable.
+- Visual-first, with short sentences and familiar words.
+- Easy to navigate, with large buttons and clear labels.
+- Encouraging rather than frightening, blaming or shaming.
+- Designed around one main task per screen.
+- Consistent in layout, button placement, colours and navigation.
+- Suitable for a learner who may find long paragraphs or complicated choices difficult.
+Use short sentences. Avoid dense paragraphs, technical cybersecurity terms and unnecessary decorative information. Explain unfamiliar terms in plain language.
+A3. Mobile-first layout
+Design the learner experience for a mobile viewport of approximately 390 × 844 px.
+- Use a single-column layout on mobile.
+- Keep important content and actions visible without horizontal scrolling.
+- Use large touch targets and comfortable spacing.
+- Use responsive layouts for wider screens, but do not design the main learner journey as a desktop-only website.
+- Caregiver and Admin screens must also work on mobile. They may use a wider dashboard layout on desktop, but retain clear responsive behaviour.
+- Keep navigation consistent and do not let fixed navigation cover buttons or lesson content.
+A4. Brand and visual direction
+App name: SafeSteps
+Tagline: Learn. Check. Stay Safe.
+
+Use a friendly, modern and calm visual style:
+- Deep forest/teal green for primary navigation, headings and important panels.
+- Warm coral/orange for primary action buttons and progress highlights.
+- Soft cream/off-white backgrounds.
+- Pale mint or sage for cards and supportive feedback.
+- Soft yellow for safety tips and highlights.
+- Rounded cards, gentle shadows and clear spacing.
+- Friendly illustrations and simple line icons.
+- Strong text contrast and readable typography.
+The design should feel welcoming and polished, not childish or cluttered. Use a consistent visual system across learner, caregiver and Admin screens.
+A5. Navigation and roles
+Provide a clear way to access the three prototype roles:
+1. PWID Learner — completes lessons and checks personal learning progress.
+2. Authorised Caregiver — manages topic visibility for a linked PWID only.
+3. MINDS Administrator — manages the master lesson library.
+For prototype demonstration, a role-selection or demo account switcher may simulate access. Clearly treat this as a prototype demonstration, not real identity verification.
+
+Do not show caregiver or Admin controls inside the normal PWID learner journey. Keep role-specific screens separate.
+A6. Clickable prototype requirement
+Connect the primary buttons and navigation elements. At minimum, the following must work in the prototype:
+- Home → Learn → topic list → lesson introduction → story pages → activity → feedback → completion → progress.
+- Wrong activity answer → gentle explanation → try again.
+- Completed topic → reopen lesson.
+- Caregiver role → linked learner topic settings → Hide/Restore → learner preview updates.
+- Admin role → lesson library → view/edit/create → publish/hide → delete confirmation → updated lesson library.
+- Ask for Help → a clearly labelled UC-03 handoff or simulated Help Request screen.
+- Safety Check learning link → matching Guidebook topic, representing UC-01.
+Where the real group feature is not yet connected, use a clearly labelled simulated handoff. Do not imply that a real notification or external service has been triggered.
+PART B — UC-05 FUNCTIONAL REQUIREMENTS
+B1. Use case description
+Enable PWIDs to learn how to recognise and avoid online scams through short, visual and interactive learning materials.
+
+The Anti-Scam Guidebook provides simple cartoon stories, scam examples, prevention tips and interactive activities. It connects with the group's Safety Check, Trusted Supporter, Help Request and Profile & Support Level features.
+B2. Actors
 Actor	Responsibility
-PWID (Primary Actor)	Views lessons, completes activities, checks learning progress and requests help.
-Linked Caregiver / Trusted Supporter (Secondary Actor)	Manages topic visibility only if authorised; receives help requests according to the PWID's consent settings.
-MINDS Admin (Supporting Actor)	Creates, views, edits, publishes, hides and deletes master scam lessons and activities.
-System (Supporting Actor)	Displays lessons, records learning progress, applies accessibility preferences and enforces access permissions.
+PWID Learner	Views lessons, completes activities and checks learning progress.
+Linked Authorised Caregiver	Manages topic visibility only for a linked PWID when authorised.
+MINDS Administrator	Creates, views, edits, publishes, hides and deletes master lessons and activities.
+System	Displays content, records learning progress, applies accessibility preferences and enforces role permissions.
 
 
-4. Trigger
-- PWID opens the Anti-Scam Guidebook from the home page.
-- PWID selects a learning link from a Safety Check result.
-- PWID wants to learn how to recognise a particular type of scam.
-- A linked caregiver opens Guidebook settings to manage topic visibility.
-- A MINDS Admin opens the content management area to manage master lessons.
-5. Preconditions
-- PWID has an active account and is logged in.
-- The Guidebook is available.
-- The user's profile and support level have been set up through UC-04.
-- Learning content is available for the selected topic.
-- A caregiver must be authenticated and linked to the relevant PWID, with permission to manage topic visibility.
-- A MINDS Admin must be authenticated and authorised to manage master lesson content.
-- If the user requests help, supporter permissions and consent settings from UC-02 must be respected.
-6. Main Flow – PWID Learns About a Scam
-1. PWID opens the Anti-Scam Guidebook from the home page.
-2. The system displays a welcome screen with Bob, the friendly guide character.
-3. PWID selects Let's Learn!
-4. The system displays available scam categories, such as:
-   - Scam Messages
-   - Scam Phone Calls
-   - Online Shopping Scams
-   - Job Scams
-   - Relationship Scams
-5. PWID selects an available scam category.
-6. The system displays a short lesson introduction with the topic title, a simple explanation, Bob’s safety tip and a Start Lesson button.
-7. The system displays a short cartoon lesson explaining how the scam works and how to recognise warning signs.
-8. Bob explains simple preventive actions, such as not clicking suspicious links or sharing personal information.
-9. PWID proceeds to an interactive activity with a simple question and selectable answer choices.
-10. PWID selects an answer and chooses the answer submission button.
-11. The system checks the answer and displays friendly feedback.
-12. If the answer is incorrect, Bob provides a simple explanation and allows the PWID to try again without a limit on attempts.
-13. After reaching the final screen of the cartoon lesson, PWID completes the interactive activity.
-14. Once the activity is completed correctly, the system marks the topic as Completed, saves the learning progress, awards stars and updates the progress indicator.
-15. The system displays a completion message from Bob, with options to choose the next topic or return home.
-16. PWID can open the Learning Progress screen to review completed and not-started topics.
-Lesson completion rule
-A lesson is marked as Completed only when both conditions are met:
-1. The PWID reaches the final screen of the cartoon lesson.
-2. The PWID answers the interactive activity correctly.
-Incorrect answers do not prevent the PWID from trying again. Attempts are unlimited. The system should not mark the lesson complete before both conditions are met.
-7. Alternate Flows
-A1 – Revisit a Completed Lesson (Retrieve)
-1. PWID opens the Guidebook.
-2. The system displays scam categories and indicates which lessons have been completed.
-3. PWID selects a completed topic.
-4. The system displays the lesson again.
-5. PWID can repeat the activity.
-6. The system retains the completed status.
-A2 – Incorrect Activity Answer
-1. PWID selects an incorrect answer.
-2. The system displays a friendly explanation.
-3. Bob explains why the selected answer is unsafe.
-4. PWID can try again without a limit on attempts.
-5. The system continues when the correct answer is selected.
-A3 – Learn From a Safety Check Result (UC-01 Integration)
-1. PWID uses the Link/Message Safety Checker.
-2. The system displays the assessment result.
-3. PWID selects Learn How to Spot This Scam.
-4. The system opens the relevant Guidebook lesson based on the scam category.
-5. PWID follows the normal learning flow.
-A4 – Request Help After Learning (UC-03 Integration)
-1. PWID reaches the end of a lesson or activity.
-2. PWID selects Still Unsure? Ask for Help.
-3. The system opens the Help Request feature.
-4. The system displays the available help request options.
-5. PWID chooses what to share and confirms the request.
-6. UC-03 handles the request and sends alerts according to UC-02 consent settings.
-A5 – Accessibility Preferences Applied (UC-04 Integration)
-1. PWID opens the Guidebook.
-2. The system retrieves the accessibility preferences from the user's profile.
-3. The system applies the selected settings, such as bigger text, simple words, read-aloud and icons with words.
-4. The system organises recommended lessons according to the user's support level.
-5. PWID can still choose other available topics.
-A6 – Hide a Topic for a Linked PWID (Caregiver Management)
-1. An authenticated caregiver opens the Guidebook's caregiver settings for a linked PWID.
-2. The system displays the available topics and their current visibility.
-3. The caregiver selects a topic and chooses Hide.
-4. The system updates the topic's visibility for that PWID.
-5. The hidden topic no longer appears in that PWID's topic selection.
-6. The lesson content and the PWID's existing learning progress remain stored.
-A7 – Restore a Hidden Topic (Caregiver Management)
-1. An authenticated caregiver opens the Guidebook's caregiver settings for a linked PWID.
-2. The caregiver views the hidden topics.
-3. The caregiver selects a topic and chooses Restore.
-4. The system makes the topic visible to that PWID again.
-5. The system retains the topic's previous learning progress.
-A8 – Create a Master Scam Lesson (MINDS Admin)
-1. An authenticated MINDS Admin opens the content management area.
-2. The Admin selects Create Lesson.
-3. The system displays fields for the lesson title, scam category, cartoon lesson content, prevention tips and activity questions.
-4. The Admin enters the content and saves it as a draft.
-5. The system validates the required fields and stores the draft.
-A9 – View and Edit a Master Scam Lesson (MINDS Admin)
-1. An authenticated MINDS Admin opens the content management area.
-2. The system displays existing lessons and their statuses.
-3. The Admin selects a lesson to view its details.
-4. The Admin selects Edit and changes the lesson content or activity questions.
-5. The Admin saves the changes.
-6. The system validates and stores the updated lesson.
-A10 – Publish or Hide a Master Scam Lesson (MINDS Admin)
-1. An authenticated MINDS Admin selects a draft or published lesson.
-2. The Admin chooses Publish or Hide.
-3. The system updates the lesson's publication status.
-4. Published lessons become available to PWIDs; hidden lessons are removed from the learner-facing topic list.
-5. Existing learner progress is retained.
-A11 – Delete a Master Scam Lesson (MINDS Admin)
-1. An authenticated MINDS Admin selects a master lesson.
-2. The Admin chooses Delete.
-3. The system displays a confirmation explaining that the lesson will be permanently removed from the active lesson library.
-4. The Admin can cancel or confirm the deletion.
-5. If the Admin cancels, the system returns to the lesson library without deleting the lesson.
-6. If the Admin confirms, the system removes the lesson from the active lesson library and displays a success message. Historical learning records, if retained by the implemented data model, should be handled according to the team’s agreed data-retention policy.
-A12 – Open a Lesson From an Old Link
-1. PWID opens a saved or previously shared link to a lesson.
-2. The system checks whether the lesson is still published and visible to that PWID.
-3. If the lesson is hidden or unavailable, the system explains that it cannot currently be opened and returns the PWID to the topic list.
-8. Exception Flows
-- E1 – No available lessons: The system displays a message explaining that no lessons are currently available.
-- E2 – Lesson fails to load: The system displays an error message and provides a Try Again option.
-- E3 – Activity answer not selected: The system reminds the PWID to choose an answer before continuing.
-- E4 – Progress fails to save: The system informs the PWID that progress could not be saved and provides an option to retry. It must not falsely show the lesson as completed.
-- E5 – Accessibility settings unavailable: The system uses its default accessible display settings and allows the user to continue.
-- E6 – Help request unavailable: The system explains that help cannot be requested at the moment and provides an option to try again.
-- E7 – Unauthorised caregiver access: The system prevents a caregiver who is not linked or authorised from changing a PWID's topic visibility.
-- E8 – Unauthorised Admin access: The system prevents users without the MINDS Admin role from creating, editing, publishing, hiding or deleting master lessons.
-- E9 – Required Admin content missing: The system identifies missing required lesson fields and asks the Admin to complete them before saving or publishing.
-- E10 – Duplicate lesson: The system warns the Admin if a lesson with the same title or identifier already exists and allows the Admin to review the existing lesson.
-- E13 – Admin cancels deletion: The system closes the confirmation dialog and keeps the lesson unchanged.
-- E14 – Lesson has been deleted: If an Admin or learner opens an old link to a deleted lesson, the system explains that the lesson is no longer available and returns the user to the appropriate lesson list or topic screen.
-- E11 – Hidden topic selected through an old link: The system explains that the lesson is currently unavailable to the PWID and returns them to the topic list.
-- E12 – Connection or storage error: The system informs the user that the requested change could not be saved and provides a retry option. It must not show a success message unless the change is saved.
-9. Postconditions
-- The PWID can access published and visible scam lessons.
-- Completed lessons are recorded in the user's learning progress after both completion conditions are met.
-- Incorrect answers receive educational feedback without penalising the learner.
-- Accessibility settings are applied according to UC-04.
-- Help requests are handled by UC-03 and follow the consent rules in UC-02.
-- Caregiver topic visibility changes apply only to the linked PWID and do not delete lesson content or learning progress.
-- MINDS Admin changes to master lesson content are saved and reflected in the learner-facing Guidebook according to publication status.
-- Existing learning progress is retained when a lesson is revisited or hidden and restored.
-10. CRUD Summary
-CRUD	Learner progress	Master lesson content	Per-PWID topic visibility
-Create	System creates a progress record when a lesson is completed.	MINDS Admin creates a new lesson (A8).	Caregiver creates or changes a visibility setting when hiding/restoring a topic.
-Retrieve	PWID views available lessons and learning progress.	MINDS Admin views existing lessons (A9).	Caregiver views topic visibility settings (A6–A7).
-Update	System updates progress when lesson completion is recorded.	MINDS Admin edits lesson content and changes publication status (A9–A10).	Caregiver changes a topic between visible and hidden (A6–A7).
-Delete	Deleting/resetting learner progress is not currently included and requires a separately agreed function.	MINDS Admin deletes a master lesson (A11).	Restoring visibility is an update, not a deletion.
+B3. Scam topics
+Display these five topics in the learner topic list:
+1. Scam Messages
+2. Scam Phone Calls
+3. Online Shopping Scams
+4. Job Scams
+5. Relationship Scams
+Learners may choose any topic that is published and visible to them. Recommended topics may be prioritised using the learner's UC-04 support level, but the recommendation must not unnecessarily block access to other available topics.
+B4. Lesson completion rule
+A lesson is marked Completed only when BOTH conditions are met:
+1. The learner reaches the final screen of the cartoon story.
+2. The learner answers the interactive activity correctly.
+Incorrect answers must not mark the lesson complete. Give friendly feedback and allow unlimited retries. Completed lessons can be revisited, and their completed status must remain.
+B5. Learning progress
+Show:
+- Overall completion percentage.
+- Number of completed lessons.
+- Stars earned.
+- Each topic's status: Completed or Not started.
+- A way to revisit completed lessons.
+Use progress information as encouragement, not as a penalty or competition.
+B6. Caregiver topic visibility
+An authenticated caregiver who is linked to and authorised for a PWID may:
+- View the linked learner's topics.
+- See whether each topic is Visible or Hidden.
+- Hide a topic for that linked learner.
+- Restore a previously hidden topic.
+- Preview the topic list as the learner sees it.
+Hiding a topic changes only its visibility for that PWID. It does not delete the master lesson or erase the learner's existing progress. The caregiver cannot edit the master lesson content.
+B7. MINDS Admin content management
+An authorised MINDS Admin may:
+- View the master lesson library.
+- Create a lesson.
+- View lesson details.
+- Edit lesson content and activities.
+- Save a lesson as Draft.
+- Publish a lesson.
+- Hide a published lesson.
+- Delete a lesson after a confirmation step.
+Distinguish clearly between:
+- Draft: not available to learners.
+- Published: eligible to appear in the learner topic list, subject to caregiver visibility.
+- Hidden: removed from learner access without deleting the master content.
+- Deleted: removed from the active lesson library after Admin confirmation.
+PART C — LEARNER EXPERIENCE: SCREENS AND INTERACTIONS
+Screen 1 — SafeSteps Home
+Purpose: Welcome the learner and make the next step obvious.
+
+Include:
+- SafeSteps logo and tagline.
+- Friendly greeting, such as “Hello! Ready to learn something new?”
+- Large puppy Bob illustration. Bob must be a puppy.
+- Short introduction: “Learn how to spot scams with short stories and simple activities.”
+- Main button: Let's Learn
+- Secondary button: My Progress
+- Small reassurance statements:
+  - Simple words
+  - Learn at your own pace
+  - Try as many times as you like
+Interactions:
+- Let's Learn → Screen 2: Choose a Topic.
+- My Progress → Screen 8: Learning Progress.
+- Settings → Screen 9: Accessibility Settings.
+- Provide a clearly identifiable demo role switcher for caregiver/Admin access without placing those controls in the learner's main task area.
+Screen 2 — Choose a Topic
+Purpose: Let the learner choose a scam topic.
+
+Heading: What would you like to learn?
+Supporting text: “Pick any topic. You can stop and come back whenever you like.”
+
+Display five large topic cards:
+- Scam Messages — “Spot strange links and urgent messages.”
+- Scam Phone Calls — “Know what to do when a caller pressures you.”
+- Online Shopping Scams — “Shop safely and spot fake deals.”
+- Job Scams — “Check job offers before sharing information.”
+- Relationship Scams — “Stay safe when talking to people online.”
+Each card should include:
+- A simple, recognisable icon or illustration.
+- Topic title.
+- One short description.
+- Lesson duration, if useful.
+- Completed status when applicable.
+- Start Lesson or Learn Again action.
+Interactions:
+- Selecting a topic → its lesson introduction.
+- Completed topics remain selectable.
+- Hidden or unpublished topics must not appear in the learner's list.
+- Show a small “Recommended” label only when a topic is recommended by the learner's support-level settings.
+Screen 3 — Lesson Introduction
+Create a topic-specific introduction before the story begins.
+
+For the example lesson Scam Phone Calls:
+
+Heading: Stop. Hang up. Check.
+Short description: “Learn what to do when a caller asks for private information.”
+
+Include:
+- Bob the puppy giving a short welcome.
+- A clear lesson illustration.
+- One short learning goal.
+- Large Start Lesson button.
+- Back to Topics action.
+Interaction:
+- Start Lesson → Screen 4: Cartoon Story, Story 1 of 5.
+Screen 4 — Cartoon Story Lesson
+Purpose: Teach the learner through a short, visual story.
+
+Use a recurring fictional character named Mei as the person in the story. Bob is the puppy guide who helps explain what is happening. Do not confuse Mei with Bob.
+
+For the Scam Phone Calls example, create five story stages:
+Story	Title	Simple story text	Visual direction
+1 of 5	A surprise call	“Mei gets a call from someone she does not know. The caller says he is from her bank.”	Mei receives a phone call. Bob appears as a small guide.
+2 of 5	The caller creates worry	“He says, ‘Your account is in danger. You must act now!’ Mei starts to feel worried.”	Show Mei looking unsure while the caller's urgent words appear in a speech bubble.
+3 of 5	He asks for a secret	“The caller asks Mei to read out the one-time code sent to her phone.”	Show a phone with a one-time code symbol. Never display a real code. Bob gives a safety tip.
+4 of 5	Mei stops and checks	“Mei hangs up. She calls her bank using the number on the back of her card.”	Show Mei ending the call and checking a trusted bank contact method.
+5 of 5	Mei stays safe	“The bank confirms the call was a scam. Mei did the right thing by stopping and checking.”	Show Mei feeling relieved. Bob celebrates gently.
 
 
-CRUD clarification: Hiding a lesson is not the same as deleting it. Hiding a master lesson changes its publication status; hiding a topic for one PWID changes only that PWID's visibility setting. Permanent deletion of master content is a separate Admin action.
-11. Integration With Other Use Cases
-Use case	Integration with UC-05
-UC-01: Link/Message Safety Check	Safety Check results can direct PWIDs to relevant scam lessons using a link such as Learn How to Spot This Scam.
-UC-02: Trusted Supporter & Consent Management	Caregiver access to topic visibility settings must be restricted to authorised linked caregivers. Help requests from the Guidebook must follow the PWID's consent settings. Viewing learning progress by supporters is not included unless the team explicitly agrees on it and the PWID's consent rules allow it.
-UC-03: Help Request / Alert Management	PWIDs can request assistance from the Guidebook through the existing Help Request feature. UC-03 handles the request and supporter alerts.
-UC-04: Profile & Support Level Management	Accessibility preferences apply across the Guidebook. Support levels can influence recommended lesson order, but should not automatically prevent access to other available topics.
+Story layout:
+- Story title and topic label at the top.
+- Story progress indicator, such as Story 2 of 5.
+- Large cartoon illustration or scene.
+- Short text in large, readable type.
+- Optional short safety-tip panel.
+- Back and Next buttons.
+- Keep the same story layout on all five pages.
+Bob's role:
+- Bob appears as a puppy guide, not as the human character in the story.
+- Bob gives brief explanations and safety tips.
+- Bob should not dominate the story illustration or obscure the lesson text.
+Interactions:
+- Next moves to the next story page.
+- Back returns to the previous story page.
+- On the final story page, show Try the Activity.
+- Reaching the final story page satisfies the story part of the lesson completion rule, but does not complete the lesson by itself.
+Screen 5 — Interactive Activity
+Heading: What should Mei do?
 
+Question text:
+“The caller says her bank account is in danger and asks for her one-time code.”
 
-12. User Journey
-Step 1: Enter the Anti-Scam Guidebook
-- How the user feels: Unsure where to start or worried that learning will be difficult.
-- How the app helps: Bob welcomes the learner with a friendly introduction and a clear Let's Learn! button.
-Step 2: Choose a Scam Topic
-- How the user feels: Overwhelmed by too many choices or unfamiliar words.
-- How the app helps: Displays clear topic cards with simple labels and illustrations. Recommended topics can be prioritised using the support-level settings from UC-04.
-Step 3: Learn Through Cartoon Stories
-- How the user feels: Finds long explanations difficult to understand or follow.
-- How the app helps: Uses short cartoon scenes, simple explanations and visual examples to show how scams happen.
-Step 4: Try the Interactive Activity
-- How the user feels: Unsure whether they understood the lesson.
-- How the app helps: Provides simple picture-based questions, friendly feedback and unlimited retries.
-Step 5: Complete the Lesson
-- How the user feels: Wants encouragement and to know what they have achieved.
-- How the app helps: Marks the lesson complete only after the learner reaches the final cartoon screen and answers the activity correctly. Bob displays a completion message and the system updates learning progress.
-Step 6: Ask for Help if Needed
-- How the user feels: Still uncertain about what to do in a real situation.
-- How the app helps: Provides an Ask for Help option that connects to UC-03 and follows the consent settings in UC-02.
-Step 7: Caregiver Manages Topic Visibility
-- How the caregiver feels: Wants to manage which topics are shown to the linked PWID.
-- How the app helps: Provides simple Hide and Restore controls. Changes affect only the linked PWID's topic list; lesson content and existing progress remain stored.
-Step 8: MINDS Admin Manages Learning Content
-- How the Admin feels: Needs to keep scam lessons accurate and relevant.
-- How the app helps: Provides a content management area to create, view, edit, publish, hide and delete master lessons and activities.
-13. Proposed Wireframe Screens
-PWID screens
-1. Guidebook Home — Bob's introduction and Let's Learn! button.
-2. Scam Categories — displays available scam topics and completion indicators.
-3. Cartoon Lesson — story screens and prevention tips.
-4. Interactive Activity — picture-based questions and feedback.
-5. Lesson Completion — completion message and updated progress.
-6. Learning Progress — completed and unfinished topics.
-7. Ask for Help — handoff to UC-03.
-Caregiver screens
-8. Account Access — role selection for PWID Learner, Authorised Caregiver and MINDS Administrator.
-9. Caregiver Dashboard — displays the caregiver identity, linked PWID profile, authorisation status and Manage Learning Topics entry.
-10. Caregiver Topic Settings — shows all topics for the linked PWID with Visible/Hidden statuses and Hide/Restore controls.
-11. Learner Topic Preview — demonstrates how the linked PWID’s topic list changes after a topic is hidden or restored.
-MINDS Admin screens
-12. Admin Dashboard / Lesson Library — displays lesson totals, published and draft/hidden counts, and the master lesson list.
-13. Lesson Details — displays the lesson overview, learning objective, safety tip, cartoon story and interactive activity.
-14. Create Lesson — form for lesson title, category, description, objective, story content, safety tips, question, answer choices, correct answer, explanations and illustration.
-15. Edit Lesson — allows the Admin to update existing lesson content and save changes.
-16. Publish/Hide Lesson — changes publication status and updates the learner-facing topic list.
-17. Delete Confirmation — asks the Admin to cancel or confirm permanent removal from the active lesson library.
-14. Design Assumptions to Validate
-- Bob is the recurring friendly character throughout the Guidebook.
-- Lessons use short cartoon stories and interactive activities.
-- PWIDs can choose topics in any order, subject to topic visibility and publication status.
-- Wrong answers allow unlimited retries.
-- A lesson is completed only after the learner reaches the final cartoon screen and answers the activity correctly.
-- Completed lessons can be revisited.
-- Support level influences lesson recommendations, not necessarily access restrictions.
-- Accessibility settings follow UC-04.
-- Linked caregivers can hide or restore topics for the PWID they are authorised to support.
-- MINDS Admins can create, view, edit, publish, hide and delete master lesson content. The prototype includes an Admin dashboard with lesson counts, a lesson library, lesson detail view, create/edit forms and status actions.
-- Hiding a master lesson removes it from the learner-facing topic list but does not erase existing learner progress.
-- Deleting a master lesson removes it from active use; historical progress records should be retained for record consistency unless the application has a separately defined data-deletion policy.
-- Supporters do not automatically receive access to learning progress or quiz answers. Help requests are handled by UC-03 and follow UC-02 consent settings.
-- The prototype may use simulated lesson content, role access, Admin actions, caregiver permissions and progress records.
-- The Account Access screen is a role-selection demonstration; it does not by itself establish real authentication or verify a real caregiver identity.
-- The caregiver dashboard and topic settings demonstrate per-linked-PWID visibility management. A hidden topic is removed from the learner-facing topic list while its lesson content and existing progress remain stored.
-- The Admin dashboard displays lesson totals and publication states. Hiding a master lesson changes its publication status and removes it from the learner-facing topic list; publishing makes it eligible to appear again, subject to caregiver visibility settings.
-- The Admin delete interaction displays a successful deletion state and removes the selected lesson from the active lesson library. A confirmation step should be included and tested before final submission.
-- The prototype screenshots demonstrate the Scam Messages and Scam Phone Calls learning flows. The other three scam categories are represented in the topic list; their complete story and activity content should be checked before claiming all five lesson flows are fully implemented.
-15. Latest Prototype Alignment and Testing Notes
-The latest Figma Make prototype screenshots show the following screens and behaviours:
-PWID learner interface
-- Guidebook Home with Bob, a Let's Learn! action, Learning Progress access and a Message Safety Check entry point.
-- Accessibility Settings with bigger text, high contrast and read-aloud controls. The screen indicates that preferences are synced with UC-04 in the prototype.
-- Choose a Topic screen showing the five scam categories and a recommended-topic label.
-- Scam Phone Calls lesson introduction and five story stages.
-- Quick Activity with three answer choices, a correct-answer feedback screen and a Lesson Complete screen.
-- Learning Progress showing the number of completed topics, percentage and stars.
-- Message Safety Check result with a Learn How to Spot This Scam action, representing the UC-01 handoff.
-Caregiver interface
-- Account Access role-selection screen.
-- Caregiver Dashboard showing a linked PWID profile and authorisation status.
-- Manage Learning Topics screen showing Visible/Hidden status and Hide/Restore actions.
-- A learner topic preview demonstrating that a hidden topic is removed from the linked learner’s list.
-- The caregiver interface states that hiding a topic does not delete the lesson or its learning progress.
-MINDS Admin interface
-- Admin Dashboard showing total lessons, published lessons and draft/hidden lessons.
-- Lesson library with View, Edit, Hide/Publish and Delete actions.
-- Lesson Details screen showing the overview, learning objective, safety tip, cartoon story and interactive activity.
-- Create Lesson and Edit Lesson forms.
-- Success states for hiding and deleting a lesson, with the lesson list and publication counts updated.
-Remaining prototype checks
-- Confirm that the Delete action displays a confirmation dialog with Cancel and Confirm Delete before removal.
-- Confirm that a hidden Admin lesson can be published again and becomes available to learners, subject to caregiver visibility settings.
-- Confirm that the caregiver can restore a hidden topic and that its previous learner progress remains intact.
-- Confirm that lesson completion and progress values update consistently across the topic list and progress screen.
-- Test that Ask for Help opens or hands off to the group’s UC-03 flow.
-- Test that the UC-01 safety-check link opens the matching Guidebook topic.
-- Test that UC-04 accessibility preferences affect the learner screens.
-- Confirm that unauthorised caregivers cannot change topic visibility and that non-admin users cannot manage master lesson content.
-- Check that the three additional scam categories have suitable story and activity content, not only topic cards.
-Evidence limitation: Screenshots show the intended interface and displayed outcomes, but they do not independently prove that every control, permission check or data update works. Record only interactions that have actually been tested in Figma Make.
-16. AI Collaboration Record
-Complete this section using the actual AI work and revisions performed.
-- AI tool: ChatGPT.
-- Prompt summary: Draft and refine a use case for Learning Content / Scam Awareness Management, integrating it with the team's Safety Check, Trusted Supporter, Help Request and Profile & Support Level features.
-- AI-assisted sections: Initial use case structure, main flows, alternate flows, exception flows, CRUD summary and user journey.
-- Student evaluation and refinements: Record which suggestions were accepted, modified or rejected and why.
-- Self-check: To be completed after reviewing the project rubric.
-- Peer review and annotations: To be completed after team review.
-- Wireframe prompts and refinement records: To be added after the Figma exercise.
+Show a clear speech bubble:
+“Tell me the code now, or your account will be locked!”
+
+Provide three large answer choices:
+
+A. Read the code to the caller.
+B. Hang up and call the bank yourself.
+C. Keep the caller on the line and ask a friend.
+
+Add a clear Check My Answer button.
+Correct answer behaviour
+Correct answer: B. Hang up and call the bank yourself.
+
+When the learner chooses B and presses Check My Answer:
+- Highlight B with a clear success state.
+- Show friendly feedback: “That's right!”
+- Explanation: “Mei should hang up and call the bank using a trusted number.”
+- Bob the puppy celebrates.
+- Show Finish Lesson.
+Incorrect answer behaviour
+When the learner chooses A or C and presses Check My Answer:
+- Do not shame or frighten the learner.
+- Show Bob the puppy with a gentle expression.
+- Feedback example: “Good try! A one-time code is private. Do not share it with callers.”
+- Explain the safer action in one short sentence.
+- Show Try Again.
+- Allow unlimited attempts.
+- Do not mark the lesson complete.
+Screen 6 — Lesson Completion
+Show a positive completion screen.
+
+Suggested content:
+- Bob the puppy celebrating.
+- Heading: You spotted the scam!
+- Text: “You finished the story and answered the activity correctly. Bob is proud of you.”
+- Stars earned for the lesson.
+- Number of completed lessons.
+- Button: Choose Next Topic
+- Button: Return Home
+- Link: Still unsure? Ask for Help
+Interactions:
+- Choose Next Topic → Screen 2.
+- Return Home → Screen 1.
+- Still unsure? Ask for Help → Screen 10: Help Request handoff.
+- Save the completed status and update the progress screen.
+Only show this completion screen after the learner has reached the final story page AND answered the activity correctly.
+Screen 7 — Revisit a Completed Lesson
+When a learner selects a completed topic:
+- Show its Completed status.
+- Provide Learn Again.
+- Allow the learner to replay the story and activity.
+- Retain the Completed status even if the learner gets an answer wrong during a replay.
+- Do not award duplicate completion status in a confusing way.
+Screen 8 — My Progress
+Heading: Small steps, real progress.
+
+Show:
+- Overall progress percentage.
+- Number of completed lessons.
+- Total stars earned.
+- List of all five topics.
+- Completed labels for completed lessons.
+- Not started labels for unfinished lessons.
+- Learn Again or Start action.
+Use simple progress bars and friendly visual feedback. Do not use complex charts.
+Screen 9 — Accessibility Settings
+Provide simple, easy-to-understand controls:
+- Bigger Text.
+- High Contrast.
+- Read Aloud.
+- Simple Words / Easy Language.
+Include clear on/off states and a short explanation for each setting. The screen should indicate that these preferences are connected to the learner profile in UC-04. In the prototype, settings may be simulated.
+PART D — CAREGIVER EXPERIENCE
+Screen 10 — Demo Role Selection / Access
+Provide a simple prototype role-selection screen or account switcher with:
+- PWID Learner
+- Authorised Caregiver
+- MINDS Administrator
+For the caregiver demo, show a linked learner profile named Alex or another clearly fictional demo learner. Display an Authorised indicator.
+
+Important:
+- This is a prototype demonstration only.
+- Do not claim that the screen performs real identity verification.
+- A caregiver may manage topic visibility only for a linked learner for whom they are authorised.
+Screen 11 — Caregiver Dashboard
+Heading: Caregiver View
+
+Show:
+- Linked learner name and profile.
+- Authorisation status.
+- A short explanation: “You can manage which learning topics are visible to this learner.”
+- Main action: Manage Learning Topics.
+Do not show private quiz answers or detailed learner activity history. Supporter access to learning progress is not included unless separately agreed by the group and permitted by the learner's consent settings.
+Screen 12 — Manage Learning Topics
+Heading: Manage learning topics
+
+Show a list of the five scam topics with:
+- Topic icon.
+- Topic title.
+- Current status: Visible to [Learner] or Hidden.
+- Hide button for visible topics.
+- Restore button for hidden topics.
+Include a learner preview panel titled What [Learner] can see. The preview updates immediately when a topic is hidden or restored.
+
+Add this clear explanation:
+“Hiding a topic does not delete its lesson or learning progress.”
+
+Interactions:
+- Hide → change that topic to Hidden and remove it from the learner preview.
+- Restore → change that topic to Visible and add it back to the learner preview.
+- Preserve existing lesson completion and progress.
+- Changes affect only the linked learner.
+- Show a brief confirmation message after a successful change.
+- If the caregiver is unauthorised, disable the controls and show an access-denied explanation.
+Do not add master lesson editing controls to the caregiver screen.
+PART E — MINDS ADMIN EXPERIENCE
+Screen 13 — MINDS Admin Lesson Library
+Heading: Lesson Library
+Supporting text: “Create and manage the master learning content.”
+
+Show summary cards:
+- Total Lessons.
+- Published.
+- Draft or Hidden.
+Show a lesson table or mobile-friendly list with:
+- Lesson title.
+- Category.
+- Status.
+- Last updated.
+- View action.
+- Edit action.
+- Publish/Hide action.
+- Delete action.
+Add a prominent Create Lesson button.
+
+Include the five scam categories in the library. Demo lesson content may be brief, but each topic should have a suitable title, story and activity rather than only an empty category card.
+Screen 14 — Lesson Details
+Show:
+- Lesson title and category.
+- Publication status.
+- Learning objective.
+- Short description.
+- Cartoon story content.
+- Safety tips.
+- Interactive activity question.
+- Answer choices.
+- Correct answer and explanation.
+Actions:
+- Edit Lesson.
+- Publish or Hide, depending on current status.
+- Back to Lesson Library.
+Screen 15 — Create Lesson
+Provide a clear form with:
+- Lesson title.
+- Scam category.
+- Short description.
+- Learning objective.
+- Cartoon story pages.
+- Safety tips.
+- Activity question.
+- Answer choices.
+- Correct answer.
+- Correct-answer explanation.
+- Incorrect-answer explanation.
+- Illustration or image placeholder.
+- Save as Draft.
+- Publish.
+Validation:
+- Highlight required fields that are missing.
+- Do not allow an incomplete lesson to be published.
+- Show a clear success message after saving.
+Screen 16 — Edit Lesson
+Use the same fields as Create Lesson, pre-filled with the selected lesson's existing information.
+
+Actions:
+- Save Changes.
+- Cancel / Back to Lesson Library.
+After saving, update the lesson details and library list.
+Screen 17 — Publish / Hide Lesson
+Allow an Admin to change the master lesson publication state.
+- Publish makes the lesson eligible to appear to learners, subject to caregiver visibility settings.
+- Hide removes the lesson from learner access but does not delete the master lesson.
+- Preserve existing learner progress when a lesson is hidden and later republished.
+- Show the updated status in the lesson library.
+Screen 18 — Delete Confirmation
+When the Admin selects Delete, show a confirmation dialog:
+
+Heading: Delete this lesson?
+
+Text: “This removes the lesson from the active library. This action cannot be undone.”
+
+Buttons:
+- Cancel — closes the dialog and keeps the lesson unchanged.
+- Confirm Delete — removes the lesson from the active lesson library and updates the lesson count.
+Do not delete a lesson immediately when the trash icon is clicked. The confirmation step is required.
+PART F — INTEGRATION WITH THE GROUP'S OTHER USE CASES
+UC-01: Link/Message Safety Check
+When a learner sees a Safety Check result, provide a link such as Learn How to Spot This Scam. Selecting it opens the relevant Guidebook topic.
+
+For the prototype, demonstrate this as a simulated handoff. Do not claim that the Guidebook itself performs the scam assessment.
+UC-02: Trusted Supporter & Consent Management
+- Caregiver topic management is available only to an authorised linked caregiver.
+- Do not automatically share quiz answers or learning progress with supporters.
+- Any help request must follow the learner's consent settings.
+UC-03: Help Request / Alert Management
+The Still unsure? Ask for Help action should open or simulate the group's Help Request flow.
+
+Show a clear handoff screen or message. State that UC-03 handles the request and any supporter alerts. Do not claim that a real alert was sent in this prototype.
+UC-04: Profile & Support Level Management
+Apply the learner's accessibility preferences to the Guidebook where possible:
+- Bigger text.
+- High contrast.
+- Read aloud.
+- Simple words.
+Support level may influence recommended topic order, but should not automatically prevent the learner from choosing other available topics.
+PART G — ERROR, EMPTY AND ACCESS STATES
+Include simple states for the important exceptions:
+1. No available lessons: “There are no lessons available right now. Please check again later.”
+2. Lesson fails to load: “This lesson did not load. Please try again.”
+3. No activity answer selected: “Choose one answer before you continue.”
+4. Progress cannot be saved: “Your progress could not be saved. Please try again.” Do not show a completed state until saved.
+5. Accessibility settings unavailable: Use the default accessible layout and allow the learner to continue.
+6. Help request unavailable: “Help is not available right now. Please try again later.”
+7. Unauthorised caregiver: Prevent topic visibility changes and explain that access is not authorised.
+8. Unauthorised Admin: Prevent master lesson management.
+9. Missing Admin fields: Identify required fields before saving or publishing.
+10. Admin cancels deletion: Close the dialog and leave the lesson unchanged.
+11. Hidden topic opened from an old link: Explain that the topic is not currently available to this learner and return to the topic list.
+12. Save or connection error: Do not show a success message unless the action has succeeded in the prototype state.
+PART H — CONTENT AND ACCESSIBILITY RULES
+Apply these rules to every learner screen:
+- Use short sentences and familiar words.
+- Keep one main idea on each story screen.
+- Use pictures to support the text, not as decoration only.
+- Pair icons with words; do not rely on icons alone.
+- Use large, clearly labelled buttons.
+- Keep Back and Next controls in consistent positions.
+- Use clear progress indicators, such as Story 2 of 5.
+- Use calm colours and sufficient contrast.
+- Give positive, non-judgemental feedback.
+- Never frighten or blame the learner.
+- Allow unlimited activity retries.
+- Keep the learner in control of topic selection.
+- Ensure Bob remains the same puppy throughout the app.
