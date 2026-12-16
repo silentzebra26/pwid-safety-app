@@ -175,10 +175,10 @@ A12 – Open a Lesson From an Old Link
 - Existing learning progress is retained when a lesson is revisited or hidden and restored.
 10. CRUD Summary
 CRUD	Learner progress	Master lesson content	Per-PWID topic visibility
-Create	System creates a progress record when a lesson is completed.	MINDS Admin creates a new lesson (A8).	Caregiver creates or changes a visibility setting when hiding/restoring a topic.
+Create	System creates a progress record when a lesson is completed.	MINDS Admin creates a new lesson (A8).	System creates an initial visibility setting for a linked PWID/topic when required.
 Retrieve	PWID views available lessons and learning progress.	MINDS Admin views existing lessons (A9).	Caregiver views topic visibility settings (A6–A7).
 Update	System updates progress when lesson completion is recorded.	MINDS Admin edits lesson content and changes publication status (A9–A10).	Caregiver changes a topic between visible and hidden (A6–A7).
-Delete	Deleting/resetting learner progress is not currently included and requires a separately agreed function.	MINDS Admin deletes a master lesson (A11).	Restoring visibility is an update, not a deletion.
+Delete	Deleting/resetting learner progress is not currently included and requires a separately agreed function.	MINDS Admin deletes a master lesson (A11).	Deleting a visibility setting is not a separate caregiver action; restoring visibility is an update.
 CRUD clarification: Hiding a lesson is not the same as deleting it. Hiding a master lesson changes its publication status; hiding a topic for one PWID changes only that PWID's visibility setting. Permanent deletion of master content is a separate Admin action.
 11. Integration With Other Use Cases
 Use case	Integration with UC-05
@@ -197,7 +197,8 @@ Step 3: Learn Through Cartoon Stories
 - How the user feels: Finds long explanations difficult to understand or follow.
 - How the app helps: Uses short cartoon scenes, simple explanations and visual examples to show how scams happen.
 Step 4: Try the Interactive Activity
-- How the user feels: Unsure whether they understood the lesson.
+- How the user feels: Unsure whether they underst
+- ood the lesson.
 - How the app helps: Provides simple picture-based questions, friendly feedback and unlimited retries.
 Step 5: Complete the Lesson
 - How the user feels: Wants encouragement and to know what they have achieved.
@@ -234,6 +235,7 @@ MINDS Admin screens
 17. Delete Confirmation — asks the Admin to cancel or confirm permanent removal from the active lesson library.
 14. Design Assumptions to Validate
 - Bob is the recurring friendly puppy character throughout the Guidebook, appearing in different poses and expressions (for example, happy, thinking, surprised, pointing and celebrating).
+- Each story screen should focus on one main idea, using a clear illustration, a short explanation and Bob's safety tip.
 - Cartoon illustrations and short speech bubbles support the lesson content; they supplement rather than replace the simple written explanations.
 - The Guidebook may use slightly richer visual storytelling than other SafeSteps components, but it retains the shared website branding, colour palette, typography, navigation and common component styles. These refinements apply only to the Guidebook screens and must not change other group members’ components or global website design.
 - Lessons use short cartoon stories and interactive activities.
@@ -298,13 +300,161 @@ Remaining prototype checks
 - Test that UC-04 accessibility preferences affect the learner screens.
 - Confirm that unauthorised caregivers cannot change topic visibility and that non-admin users cannot manage master lesson content.
 - Check that the three additional scam categories have suitable story and activity content, not only topic cards.
-Evidence limitation: Screenshots show the intended interface and displayed outcomes, but they do not independently prove that every control, permission check or data update works. Record only interactions that have actually been tested in Figma Make.
-16. AI Collaboration Record
-Complete this section using the actual AI work and revisions performed.
-- AI tool: ChatGPT.
-- Prompt summary: Draft and refine a use case for Learning Content / Scam Awareness Management, integrating it with the team's Safety Check, Trusted Supporter, Help Request and Profile & Support Level features.
-- AI-assisted sections: Initial use case structure, main flows, alternate flows, exception flows, CRUD summary and user journey.
-- Student evaluation and refinements: Record which suggestions were accepted, modified or rejected and why.
-- Self-check: To be completed after reviewing the project rubric.
-- Peer review and annotations: To be completed after team review.
-- Wireframe prompts and refinement records: To be added after the Figma exercise.
+Evidence Limitation: Prototype screenshots demonstrate the intended design and interactions but do not confirm that all functions work correctly. Only claim interactions and features that have been tested in Figma Make.
+
+UC-05: AI Collaboration and Prompt-Refinement Record
+Feature: Learning Content / Scam Awareness Management
+Project partner: MINDS
+Feature name: Anti-Scam Guidebook
+Status: Updated working record — student evaluation and reflection completed; caregiver Hide/Restore testing remains pending.
+1. AI Tools Used
+- ChatGPT: Used to help structure and refine the UC-05 Use Case and User Journey, identify integration points with the group's other features, review prototype requirements and prepare targeted Figma Make prompts.
+- Figma Make: Used to generate and refine the prototype based on text descriptions and prompts.
+- Accuracy note: Only claim that an interaction was tested if it was personally tested. The prototype's screens and intended outcomes do not, by themselves, prove that every function works.
+2. Feature Overview
+UC-05 helps Persons with Intellectual Disabilities (PWIDs) recognise and avoid online scams through short, visual and interactive learning materials.
+
+The feature includes:
+- Short scam-awareness lessons and cartoon stories.
+- A friendly puppy character named Bob.
+- Interactive activities to check understanding.
+- Encouraging feedback and unlimited retries for incorrect answers.
+- Learning progress tracking.
+- Caregiver management of topic visibility for a linked PWID, where authorised.
+- MINDS Admin management of master lessons and activities.
+- Connections to the group's UC-01, UC-02, UC-03 and UC-04 features.
+The Guidebook is part of the shared SafeSteps group website. Its learning screens may use richer cartoon illustrations, but must retain the group's shared branding, colour palette, typography, navigation and common design system. Refinements are limited to the Guidebook component and must not redesign other group members' components or the whole website.
+3. AI-Assisted Work
+ChatGPT assisted with drafting and refining:
+- Use Case Description and Goal.
+- Actors, triggers and preconditions.
+- Main flow, alternate flows and exception flows.
+- Postconditions and CRUD summary.
+- Integration with other group use cases.
+- User Journey and proposed wireframe screens.
+- Design assumptions and prototype alignment notes.
+- Figma Make prompt wording for targeted Guidebook improvements.
+The student remains responsible for checking the content against the group's requirements, project rubric and actual prototype.
+4. Prompt and Refinement History
+The following records the main stages of the collaboration. It is a summary, not a verbatim transcript of every prompt.
+Iteration 1 — Develop the individual UC-05 feature
+Task: Develop the Learning Content / Scam Awareness Management use case and user journey.
+
+Starting point: The student already had an existing prototype to provide a rough idea of the intended design and functionality. The student described the existing prototype and desired features to Figma Make through text prompts rather than uploading screenshots.
+
+AI assistance:
+- Organised the Guidebook concept into a structured use case.
+- Drafted actors, main flow, alternate flows, exceptions, postconditions, CRUD and user journey.
+- Suggested a topic-based Guidebook with short cartoon lessons and interactive activities.
+Student direction and decisions:
+- Focus on preventive scam awareness for PWIDs.
+- Use Bob as a friendly puppy guide.
+- Use simple language and visual learning.
+- Provide encouraging feedback and unlimited retries.
+Iteration 2 — Connect UC-05 with the group features
+Task: Review the other group use cases and identify how the Guidebook should connect to them.
+
+AI assistance: Identified these integration points:
+Group use case	Connection to UC-05
+UC-01: Link/Message Safety Check	A Safety Check result can direct the learner to a relevant Guidebook lesson.
+UC-02: Trusted Supporter & Consent Management	Caregiver access and supporter permissions must respect the PWID's consent settings.
+UC-03: Help Request / Alert Management	A learner can use the existing Help Request feature when they need assistance.
+UC-04: Profile & Support Level Management	Accessibility preferences apply to the Guidebook; support level can influence recommended lesson order.
+Student decision: Keep the Guidebook as part of the shared group website and connect it to the other features instead of creating a separate, disconnected application.
+Iteration 3 — Add caregiver and MINDS Admin management
+Task: Clarify the additional management functions required for UC-05.
+
+Student decisions:
+- Allow authorised caregivers to hide and restore topics only for their linked PWID. Caregivers do not create, edit or delete lesson content.
+- Include MINDS Admin management of master scam lessons and activities.
+- Allow MINDS Admins to create, view, edit, publish, hide and delete master lesson content.
+- Distinguish hiding a topic for one PWID from hiding or deleting a master lesson.
+- Define lesson completion as requiring both the final cartoon lesson screen and a correct activity answer.
+AI assistance: Added caregiver and Admin actors, flows, exception handling, CRUD mapping, screen descriptions and design assumptions.
+Iteration 4 — Refine the learner activity interaction
+Student's concern: In the earlier prototype, selecting an answer immediately displayed whether it was correct or incorrect. The student felt that this did not give PWIDs enough time to think about their choice before receiving feedback.
+
+Student's requested change: Add a separate confirmation/submission button so the learner can select an answer, review the choice and submit only when ready.
+
+AI assistance: Recommended a three-stage interaction:
+1. Learner selects an answer; the selected option is highlighted.
+2. Learner can change the selection and presses Check My Answer when ready.
+3. The system evaluates the submitted answer and only then displays feedback.
+Student decision: Adopt the separate Check My Answer interaction. This helps prevent accidental selections, gives PWIDs more time to think and allows them to change their selection before submitting. Correctness feedback must not appear immediately when an option is selected.
+Iteration 5 — Make feedback more encouraging
+Student's concern: Correct-answer feedback should be more encouraging so learners feel supported and motivated to continue.
+
+AI assistance: Suggested:
+- A happy Bob illustration after a correct answer.
+- Positive wording such as “Amazing! You got it right!” or “Well done! You made a safe choice!”
+- A short explanation of why the answer is correct.
+- A small, non-distracting celebration.
+- Gentle feedback after an incorrect answer, with a clear explanation and Try Again button.
+Student decision: Accept the suggestions. Make feedback supportive and non-judgemental, allow unlimited retries and do not mark the lesson complete until a correct answer is submitted and the final story screen has been reached.
+Iteration 6 — Limit changes to the Guidebook component
+Student's concern: The prototype is part of a shared group website. The student did not want to redesign the whole website or change other group members' components. The Guidebook should be more visually engaging while remaining consistent with the group's design.
+
+AI assistance: Prepared a targeted Figma Make refinement prompt with strict scope restrictions.
+
+Student decisions:
+- Preserve the SafeSteps homepage, global navigation, group branding, shared typography, colour palette and other group members' components.
+- Apply cartoon illustrations and Bob's different puppy expressions only within the Anti-Scam Guidebook.
+- Keep the Guidebook clean and consistent with the shared website, but make its learning screens more visual.
+- Change the quiz so selection and submission are separate actions.
+- Make correct-answer feedback more encouraging and incorrect-answer feedback gentle.
+Targeted refinement requirements:
+1. Bob remains the same friendly puppy character.
+2. Bob can appear happy, thinking, surprised, pointing at warning signs and celebrating.
+3. Cartoon illustrations support the story rather than overcrowding the screen.
+4. Selecting an answer only highlights it.
+5. The learner can change the selected answer before submission.
+6. Check My Answer evaluates the selection.
+7. Correct and incorrect feedback appears only after submission.
+8. Incorrect answers allow unlimited retries.
+9. The lesson completion rule remains unchanged.
+10. The rest of the shared group website remains unchanged.
+Evidence note: Add the exact prompts used in Figma Make to Section 8 if available. The descriptions in this section are summaries, not verbatim prompt transcripts.
+5. Student Evaluation of AI Suggestions
+The following table records the student's decisions and reasons after reviewing the suggestions.
+AI suggestion / output	Student decision	Student's reason / evaluation
+Use Bob as a friendly puppy guide.	Accepted	Puppies are friendly and approachable, making learning less intimidating and more enjoyable. Bob also provides a familiar character throughout the lessons.
+Use short cartoon lessons and interactive activities.	Accepted	Visual stories make scam situations easier to understand, reduce reliance on long text explanations and allow PWIDs to practise what they have learned.
+Link the Guidebook with the other group features.	Accepted	I wanted the Guidebook to work together with the other features, allowing users to access relevant learning materials, accessibility support and trusted assistance when needed.
+Allow caregivers to hide or restore topics.	Accepted as a proposed design	Allows caregivers to manage which learning topics are suitable for their linked PWID. Caregivers can hide and restore topics only; they do not manage the lesson content itself.
+Allow MINDS Admins to manage master lessons.	Accepted as a proposed design	Allows Admins to create, view, edit, publish, hide and delete learning materials to keep the Guidebook relevant and up to date.
+Separate answer selection from answer submission.	Accepted	Prevents accidental selections, gives PWIDs more time to think and allows them to change their answers before submitting.
+Provide encouraging feedback after correct and incorrect answers.	Accepted	Encouraging feedback helps PWIDs feel supported and motivated. Unlimited retries allow them to learn from mistakes without feeling discouraged.
+Keep refinements limited to the Guidebook component.	Accepted	I wanted to improve my feature without changing the shared website design or affecting other group members' components.
+Allow supporters to view learning progress.	Not included	I felt this function was not necessary for the main purpose of the Guidebook, which focuses on helping PWIDs learn about scam awareness.
+6. Self-Check and Evaluation
+This self-check records the student's review of the AI-assisted Use Case and prototype against the project requirements and the intended needs of PWIDs. It is separate from peer review; no teammate feedback is claimed here.
+Self-check item	Student's review / evidence	Status
+Use Case alignment	Reviewed the Guidebook functions and user flows against the UC-05 purpose of helping PWIDs recognise and avoid online scams.	Reviewed
+User accessibility	Reviewed the use of simple language, short cartoon lessons, Bob, visual explanations, encouraging feedback and unlimited retries to support accessible learning.	Reviewed
+Feature scope and group integration	Checked that the Guidebook connects with UC-01 to UC-04 while keeping refinements within the Guidebook component and preserving the shared website design.	Reviewed
+Role permissions	Clarified that caregivers can hide and restore topics for their linked PWID only, while MINDS Admins manage master lesson and activity content.	Reviewed
+Quiz interaction	Reviewed the selection-and-confirmation flow: learners select an answer, can change it before submission, and receive feedback only after pressing Check My Answer.	Reviewed and tested
+Retry and progress behaviour	Tested unlimited retries after incorrect answers and learning progress updates after lesson completion.	Tested
+Admin management	Tested Admin Create, Edit and Delete, as well as Publish and Hide interactions.	Tested
+Caregiver Hide/Restore	This interaction has not yet been tested. It should be tested before claiming the caregiver management flow is fully working.	Further testing needed
+AI-generated output	Reviewed and refined AI-generated suggestions rather than treating the initial output as a final submission. Exact Figma Make prompts should be added if available.	Reviewed; prompt evidence can be expanded
+Self-check outcome: The main Guidebook design and the interactions listed as tested have been reviewed. Caregiver Hide/Restore remains outstanding, and any other untested permissions, integrations or controls should be verified before describing them as fully functional.
+7. Figma / AI Prototype Collaboration Record
+This section records the student's use of Figma Make. The initial prototype was based on an existing prototype that the student had created as a rough reference. The student described the design and desired features through text prompts rather than uploading screenshots as the prompt input.
+Stage	Record
+AI tool / platform used	Figma Make. Confirm the exact tool/version if required.
+Existing starting point	The student already had an existing prototype to provide a rough idea of the intended design and functionality.
+Initial prompt	Text descriptions of the existing prototype, intended features and desired Guidebook design were provided to Figma Make. Add the exact prompt if available.
+Initial output	Figma Make generated the initial Guidebook screens based on the student's descriptions and requirements.
+Evaluation	The student identified areas for improvement: adding Bob and more cartoon illustrations, introducing a separate answer confirmation button, and including caregiver and MINDS Admin management functions.
+Refinement prompt	Additional text prompts were used to refine the Guidebook's visual design, quiz interaction and management functions. Add the exact prompt if available.
+Caregiver management refinement	Added caregiver controls to hide and restore learning topics for their linked PWID. Caregivers do not create, edit or delete lesson content.
+MINDS Admin management refinement	Added Admin functions to create, view, edit, publish, hide and delete master lessons and activities.
+Quiz refinement	Added a separate Check My Answer button. The learner selects an answer, can change the selection before submission, and receives feedback only after submitting.
+Changes made manually	Record any changes personally made directly in Figma, if applicable. Do not claim manual edits unless they were made.
+Interactions personally tested	The student reports testing: (1) answer selection, confirmation and feedback; (2) unlimited retries after incorrect answers; (3) Admin Create, Edit and Delete; (4) Admin Publish and Hide; and (5) learning progress updates after completing a lesson.
+Not yet tested	Caregiver Hide/Restore has not yet been tested.
+Final evaluation	The student reviewed the generated prototype and tested most of the listed interactions. Caregiver Hide/Restore remains to be tested. Any other untested controls, permissions or integrations should not be described as fully working.
+Evidence note: Add the exact initial and refinement prompts used in Figma Make if available. This record currently summarises the prompt history and does not reproduce the exact prompt wording.
+8. Final Reflection
+Throughout this project, I learned that AI can help organise my ideas and develop the Use Case, but its suggestions may not always fully match my project requirements. I also realised that creating a good prototype requires continuous testing and refinement rather than relying on the initial design. By reviewing the generated prototype, I was able to identify improvements such as adding Bob and cartoon illustrations, introducing a separate answer confirmation button and including caregiver management. This experience taught me the importance of reviewing AI-generated work and making improvements based on the project's needs.
